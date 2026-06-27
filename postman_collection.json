@@ -1,0 +1,123 @@
+{
+  "info": {
+    "name": "Student Management System API",
+    "description": "Complete API collection for the Zeerostock assignment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:5000/api", "type": "string" },
+    { "key": "student_id", "value": "1", "type": "string" },
+    { "key": "mark_id", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Get All Students (paginated)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/students?page=1&limit=10&search=",
+              "host": ["{{base_url}}"],
+              "path": ["students"],
+              "query": [
+                { "key": "page",   "value": "1" },
+                { "key": "limit",  "value": "10" },
+                { "key": "search", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Single Student (with marks)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/students/{{student_id}}"
+          }
+        },
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/students",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Ananya\",\n  \"last_name\": \"Sharma\",\n  \"email\": \"ananya.sharma@example.com\",\n  \"phone\": \"+91 98765 43210\",\n  \"dob\": \"2004-05-15\",\n  \"class\": \"12th Grade\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/students/{{student_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Ananya\",\n  \"last_name\": \"Sharma\",\n  \"email\": \"ananya.sharma@example.com\",\n  \"phone\": \"+91 98765 43210\",\n  \"dob\": \"2004-05-15\",\n  \"class\": \"11th Grade\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/students/{{student_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Marks",
+      "item": [
+        {
+          "name": "Get All Subjects",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/subjects"
+          }
+        },
+        {
+          "name": "Add Mark to Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/students/{{student_id}}/marks",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject_id\": 1,\n  \"score\": 87.5,\n  \"max_score\": 100,\n  \"exam_date\": \"2025-03-15\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Mark",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/marks/{{mark_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"score\": 90,\n  \"max_score\": 100\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Mark",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/marks/{{mark_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/health"
+      }
+    }
+  ]
+}
